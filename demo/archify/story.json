@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "title": "Fieldwork · From report to resolution",
+  "views": [
+    {
+      "id": "orders",
+      "type": "sequence",
+      "input": "sequence.json"
+    }
+  ],
+  "steps": [
+    {
+      "view": "orders",
+      "title": "A task light fails in the workshop",
+      "body": "A team member opens a work order, describes the fault, and assigns Jamie Chen to the repair.",
+      "focus": [
+        "team",
+        "react"
+      ],
+      "trace": {
+        "edges": [
+          "report"
+        ],
+        "action": "trace"
+      },
+      "duration": 7
+    },
+    {
+      "view": "orders",
+      "title": "The report becomes an open order",
+      "body": "React sends the form to Express. The API validates the fields, allocates an order number, and inserts version 1 in MongoDB.",
+      "focus": [
+        "api",
+        "db"
+      ],
+      "trace": {
+        "edges": [
+          "post",
+          "insert"
+        ],
+        "action": "trace"
+      },
+      "duration": 7
+    },
+    {
+      "view": "orders",
+      "title": "The team sees the saved card",
+      "body": "Express returns the created record. React adds it to the board, where Jamie can open the card and update its status.",
+      "focus": [
+        "react"
+      ],
+      "trace": {
+        "edges": [
+          "created"
+        ],
+        "action": "trace"
+      },
+      "duration": 7
+    },
+    {
+      "view": "orders",
+      "title": "Jamie resolves the repair",
+      "body": "After replacing the lamp, Jamie selects Resolved and saves. React includes the version that Jamie opened.",
+      "focus": [
+        "team",
+        "react"
+      ],
+      "trace": {
+        "edges": [
+          "resolve",
+          "put"
+        ],
+        "action": "trace"
+      },
+      "duration": 7
+    },
+    {
+      "view": "orders",
+      "title": "MongoDB checks the version",
+      "body": "When the ID and version match, MongoDB updates the order and increments its version. React displays the saved status.",
+      "focus": [
+        "db",
+        "api"
+      ],
+      "trace": {
+        "edges": [
+          "match",
+          "ok"
+        ],
+        "action": "trace"
+      },
+      "duration": 7
+    },
+    {
+      "view": "orders",
+      "title": "If another editor saved first",
+      "body": "The old version no longer matches. For an existing order, Express returns 409. React refreshes the board so Jamie can reopen the latest record.",
+      "focus": [
+        "react",
+        "api"
+      ],
+      "trace": {
+        "edges": [
+          "conflict",
+          "refresh"
+        ],
+        "action": "trace"
+      },
+      "duration": 7
+    }
+  ]
+}

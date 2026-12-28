@@ -1,0 +1,252 @@
+{
+  "meta": {
+    "repository": {
+      "url": "https://github.com/abhisheksillur2003/Fieldwork",
+      "revision": "f16f7c74f0476060804c058df716cc52e97d838f"
+    },
+    "locale": "en",
+    "output": "sequence.html",
+    "quality_profile": "showcase",
+    "title": "How Fieldwork saves a repair"
+  },
+  "participants": [
+    {
+      "id": "team",
+      "type": "external",
+      "label": "Facilities team",
+      "sublabel": "Reports and fixes faults",
+      "sources": [
+        {
+          "path": "client/components/OrderEditor.jsx",
+          "line": 46,
+          "end_line": 59
+        }
+      ]
+    },
+    {
+      "id": "react",
+      "type": "frontend",
+      "label": "React board",
+      "sublabel": "Work order editor",
+      "sources": [
+        {
+          "path": "client/components/OrderEditor.jsx",
+          "line": 46,
+          "end_line": 59
+        }
+      ]
+    },
+    {
+      "id": "api",
+      "type": "backend",
+      "label": "Express API",
+      "sublabel": "Node.js request handler",
+      "sources": [
+        {
+          "path": "server/app.js",
+          "line": 19,
+          "end_line": 34
+        }
+      ]
+    },
+    {
+      "id": "db",
+      "type": "database",
+      "label": "MongoDB",
+      "sublabel": "Order records and counter",
+      "sources": [
+        {
+          "path": "server/database.js",
+          "line": 16,
+          "end_line": 34
+        }
+      ]
+    }
+  ],
+  "messages": [
+    {
+      "id": "report",
+      "from": "team",
+      "to": "react",
+      "label": "Report the broken task light",
+      "citations": [
+        {
+          "path": "client/components/OrderEditor.jsx",
+          "line": 46,
+          "end_line": 59
+        }
+      ],
+      "y": 180
+    },
+    {
+      "id": "post",
+      "from": "react",
+      "to": "api",
+      "label": "POST the new order",
+      "citations": [
+        {
+          "path": "client/components/OrderEditor.jsx",
+          "line": 46,
+          "end_line": 59
+        }
+      ],
+      "y": 212
+    },
+    {
+      "id": "insert",
+      "from": "api",
+      "to": "db",
+      "label": "Validate, number and insert",
+      "citations": [
+        {
+          "path": "server/app.js",
+          "line": 19,
+          "end_line": 22
+        },
+        {
+          "path": "server/database.js",
+          "line": 16,
+          "end_line": 34
+        }
+      ],
+      "y": 244
+    },
+    {
+      "id": "created",
+      "from": "api",
+      "to": "react",
+      "label": "201 · show open order",
+      "citations": [
+        {
+          "path": "server/app.js",
+          "line": 19,
+          "end_line": 22
+        },
+        {
+          "path": "client/main.jsx",
+          "line": 101,
+          "end_line": 109
+        }
+      ],
+      "y": 276,
+      "variant": "return"
+    },
+    {
+      "id": "resolve",
+      "from": "team",
+      "to": "react",
+      "label": "Mark the repair resolved",
+      "citations": [
+        {
+          "path": "client/components/OrderEditor.jsx",
+          "line": 46,
+          "end_line": 59
+        },
+        {
+          "path": "shared/workspace.js",
+          "line": 1,
+          "end_line": 1
+        }
+      ],
+      "y": 308
+    },
+    {
+      "id": "put",
+      "from": "react",
+      "to": "api",
+      "label": "PUT status and version",
+      "citations": [
+        {
+          "path": "client/components/OrderEditor.jsx",
+          "line": 46,
+          "end_line": 59
+        }
+      ],
+      "y": 340
+    },
+    {
+      "id": "match",
+      "from": "api",
+      "to": "db",
+      "label": "Match ID and version",
+      "citations": [
+        {
+          "path": "server/app.js",
+          "line": 26,
+          "end_line": 33
+        }
+      ],
+      "y": 372
+    },
+    {
+      "id": "ok",
+      "from": "api",
+      "to": "react",
+      "label": "Match · return saved order",
+      "citations": [
+        {
+          "path": "server/app.js",
+          "line": 28,
+          "end_line": 33
+        },
+        {
+          "path": "client/main.jsx",
+          "line": 101,
+          "end_line": 109
+        }
+      ],
+      "y": 404,
+      "variant": "return"
+    },
+    {
+      "id": "conflict",
+      "from": "api",
+      "to": "react",
+      "label": "Stale · return 409",
+      "citations": [
+        {
+          "path": "server/app.js",
+          "line": 34,
+          "end_line": 39
+        },
+        {
+          "path": "client/components/OrderEditor.jsx",
+          "line": 46,
+          "end_line": 59
+        }
+      ],
+      "y": 436,
+      "variant": "return"
+    },
+    {
+      "id": "refresh",
+      "from": "react",
+      "to": "api",
+      "label": "Conflict · reload orders",
+      "citations": [
+        {
+          "path": "client/components/OrderEditor.jsx",
+          "line": 46,
+          "end_line": 59
+        },
+        {
+          "path": "client/main.jsx",
+          "line": 42,
+          "end_line": 48
+        }
+      ],
+      "y": 468
+    }
+  ],
+  "cards": [
+    {
+      "dot": "amber",
+      "title": "Two editors, one repair",
+      "items": [
+        "A successful update increments the version. After a conflict, close and reopen the editor to review the latest record before making another change."
+      ]
+    }
+  ],
+  "schema_version": 1,
+  "diagram_type": "sequence"
+}

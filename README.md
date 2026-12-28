@@ -4,6 +4,12 @@ Fieldwork is a MERN-stack app for tracking maintenance requests in shared spaces
 
 The sample workspace, Northline Studio, has four locations, four team members, and eight work orders.
 
+## Demonstrations
+
+- [Application walkthrough (35 seconds)](demo/Fieldwork-walkthrough.mp4) — Follow a broken workshop light from the initial report through assignment and resolution.
+- [Archify architecture walkthrough (42 seconds)](demo/Fieldwork-Archify.mp4) — Trace the same repair through React, Express, and MongoDB, including what happens when two people edit the same order.
+- [Interactive Archify walkthrough](demo/Fieldwork-Archify.html) — Download the HTML file and open it in a browser to play, pause, or scrub through the sequence. The [story](demo/archify/story.json) and [sequence diagram](demo/archify/sequence.json) are also available to edit.
+
 ## Run locally
 
 Use Node.js 22.12 or newer and npm. From the project directory, run
