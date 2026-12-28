@@ -1,0 +1,27 @@
+{
+  "name": "fieldwork-operations",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.12" },
+  "scripts": {
+    "dev": "node --env-file-if-exists=.env scripts/dev.js",
+    "build": "vite build",
+    "start": "node --env-file-if-exists=.env server/start.js",
+    "seed": "node --env-file-if-exists=.env scripts/seed.js",
+    "test": "node --test tests/api.test.js",
+    "test:ui": "npm run build && node --test tests/browser.test.js"
+  },
+  "dependencies": {
+    "express": "5.2.1",
+    "lucide-react": "1.49.0",
+    "mongodb": "6.22.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "mongodb-memory-server-core": "10.4.3",
+    "playwright-core": "1.66.1",
+    "vite": "6.4.6"
+  }
+}
